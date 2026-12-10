@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
         participantsSection.className = "participants-section";
 
         const participantsHeading = document.createElement("h5");
-        participantsHeading.textContent = "Participants";
+        participantsHeading.textContent = "Participants:";
         participantsSection.appendChild(participantsHeading);
 
         const participantsList = document.createElement("ul");
@@ -60,56 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (details.participants.length > 0) {
           details.participants.forEach((participant) => {
             const listItem = document.createElement("li");
-
-            const participantName = document.createElement("span");
-            participantName.className = "participant-name";
-            participantName.textContent = participant;
-            listItem.appendChild(participantName);
-
-            const removeButton = document.createElement("button");
-            removeButton.type = "button";
-            removeButton.className = "remove-participant-button";
-            removeButton.setAttribute(
-              "aria-label",
-              `Unregister ${participant} from ${name}`
-            );
-            removeButton.title = "Unregister participant";
-            removeButton.innerHTML = `
-              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-                <path d="M3 6h18M8 6V4h8v2m2 0-.9 14H6.9L6 6m4 4v7m4-7v7" />
-              </svg>
-            `;
-
-            removeButton.addEventListener("click", async () => {
-              removeButton.disabled = true;
-
-              try {
-                const response = await fetch(
-                  `/activities/${encodeURIComponent(name)}/signup?email=${encodeURIComponent(participant)}`,
-                  { method: "DELETE" }
-                );
-                const result = await response.json();
-
-                if (!response.ok) {
-                  throw new Error(result.detail || "Failed to unregister participant.");
-                }
-
-                messageDiv.textContent = result.message;
-                messageDiv.className = "success";
-                messageDiv.classList.remove("hidden");
-                await fetchActivities();
-              } catch (error) {
-                messageDiv.textContent =
-                  error.message || "Failed to unregister participant. Please try again.";
-                messageDiv.className = "error";
-                messageDiv.classList.remove("hidden");
-                console.error("Error unregistering participant:", error);
-              } finally {
-                removeButton.disabled = false;
-              }
-            });
-
-            listItem.appendChild(removeButton);
+            listItem.textContent = participant;
             participantsList.appendChild(listItem);
           });
         } else {
