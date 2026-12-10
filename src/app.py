@@ -62,12 +62,19 @@ def signup_for_activity(activity_name: str, email: str):
     # Get the specific activity
     activity = activities[activity_name]
 
+<<<<<<< HEAD
         # Prevent a student from registering for the same activity more than once.
     if email in activity["participants"]:
         raise HTTPException(status_code=400, detail="Student is already signed up")
 
     activity["participants"].append(email)
     
+=======
+    # Validate student is not already signed up
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="Student is already signed up")
+
+>>>>>>> d289d97 (Add 2 more sports related activities, 2 more artistic)
     # Add student
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
